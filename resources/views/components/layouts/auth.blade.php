@@ -1,0 +1,47 @@
+@props(['title' => 'Masuk', 'panelTitle' => '', 'panelText' => ''])
+<!doctype html>
+<html lang="id">
+  <head>
+    @include('layouts.partials.head', ['title' => $title])
+  </head>
+  <body class="bg-subtle">
+    <main class="grid min-h-dvh lg:grid-cols-[minmax(0,40rem)_1fr]">
+      {{-- panel merek (layar besar) --}}
+      <aside class="relative hidden overflow-hidden bg-primary px-16 py-14 text-white lg:flex lg:flex-col">
+        <span class="absolute -end-28 -top-28 size-80 rounded-full bg-white/10" aria-hidden="true"></span>
+        <span class="absolute -bottom-40 -start-24 size-96 rounded-full bg-white/10" aria-hidden="true"></span>
+
+        <span class="relative font-brand text-[3.125rem] leading-none font-bold tracking-tight text-white">
+          {{ config('app.name') }}<span class="text-warning">.</span>
+        </span>
+        <p class="relative mt-4 mb-0 text-lg text-white/70">Aplikasi Kasir &amp; Stok</p>
+
+        <div class="relative my-auto max-w-md">
+          <h2 class="mb-5 text-[2.5rem] leading-tight font-semibold text-white">{{ $panelTitle }}</h2>
+          <p class="mb-0 text-lg leading-relaxed text-white/80">{{ $panelText }}</p>
+        </div>
+
+        <div class="relative flex items-end justify-between gap-6">
+          <p class="mb-0 text-sm text-white/70">&copy; {{ date('Y') }} {{ config('app.name') }}</p>
+          <img src="{{ asset('images/sedap/illustration.png') }}" alt="" width="77" height="91" class="w-28" />
+        </div>
+      </aside>
+
+      {{-- form --}}
+      <section class="flex items-center justify-center px-4 py-12 sm:px-6">
+        <div class="w-full max-w-[29rem]">
+          <div class="mb-10 text-center lg:hidden">
+            <span class="inline-block font-brand text-[3.125rem] leading-none font-bold tracking-tight text-default">
+              {{ config('app.name') }}<span class="text-primary">.</span>
+            </span>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              {{ $slot }}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
