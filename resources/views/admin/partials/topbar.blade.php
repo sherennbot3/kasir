@@ -21,6 +21,7 @@
         <div class="dropdown-menu dropdown-menu-end">
           <span class="dropdown-item-text text-sm text-subtle">{{ $user->email }}</span>
           <hr class="dropdown-divider" />
+          <a class="dropdown-item" href="{{ route('profile.edit') }}">Profil &amp; password</a>
           <a class="dropdown-item" href="{{ route('kasir.index') }}">Buka halaman kasir</a>
           <form method="POST" action="{{ route('logout') }}">
             @csrf

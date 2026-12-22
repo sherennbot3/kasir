@@ -4,6 +4,14 @@
     <p class="mb-0 text-base text-subtle sm:text-lg">Halo, {{ auth()->user()->name }}. Selamat datang di {{ config('app.name') }} Admin.</p>
   </div>
 
+  @if ($weakAccounts->isNotEmpty())
+    <div class="mb-6 rounded-xl bg-danger-lighter px-5 py-4 text-base text-danger-darker" role="alert">
+      <p class="m-0 font-semibold">Password bawaan masih dipakai</p>
+      <p class="m-0">Akun {{ $weakAccounts->implode(', ') }} masih memakai password dari seeder. Ganti sebelum aplikasi dipakai di toko.
+        <a href="{{ route('admin.users.index') }}" class="link link-primary font-medium">Buka daftar pengguna</a></p>
+    </div>
+  @endif
+
   {{-- kartu statistik --}}
   <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
     @foreach ($stats as $stat)

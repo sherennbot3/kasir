@@ -5,12 +5,15 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SaleController as AdminSaleController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StockCardController;
 use App\Http\Controllers\Admin\StockInController;
 use App\Http\Controllers\Admin\StockOpnameController;
 use App\Http\Controllers\Admin\UnitController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Kasir\PosController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Kasir\SaleController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +32,12 @@ Route::get('/', function () {
 Route::get('/login', [LoginController::class, 'show'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+// Profil sendiri: ganti nama dan password (admin dan kasir)
+Route::middleware(['auth', EnsureRole::class . ':admin,kasir'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
 
 // Area admin (hanya role admin)
 Route::middleware(['auth', EnsureRole::class . ':admin'])
@@ -51,7 +60,11 @@ Route::middleware(['auth', EnsureRole::class . ':admin'])
             Route::get('products', [ReportController::class, 'products'])->name('products');
             Route::get('stock', [ReportController::class, 'stock'])->name('stock');
         });
-        // Fase 10 dst: dashboard grafik, pengguna, pengaturan
+        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+        Route::patch('users/{user}/toggle', [UserController::class, 'toggle'])->name('users.toggle');
+        Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+        // Berikutnya: dashboard grafik
     });
 
 // Area kasir (kasir dan admin; admin boleh membuka untuk uji coba)

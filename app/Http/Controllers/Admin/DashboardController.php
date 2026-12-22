@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Sale;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use App\Support\Format;
 use Illuminate\View\View;
 
@@ -29,6 +31,12 @@ class DashboardController extends Controller
             ->limit(8)
             ->get();
 
-        return view('admin.dashboard', compact('stats', 'attention'));
+        // Akun bawaan seeder yang passwordnya belum diganti
+        $defaults = ['admin@toko.test' => 'Admin#12345', 'kasir@toko.test' => 'Kasir#12345'];
+        $weakAccounts = User::whereIn('email', array_keys($defaults))->get()
+            ->filter(fn (User $u) => Hash::check($defaults[$u->email], $u->password))
+            ->pluck('email');
+
+        return view('admin.dashboard', compact('stats', 'attention', 'weakAccounts'));
     }
 }
